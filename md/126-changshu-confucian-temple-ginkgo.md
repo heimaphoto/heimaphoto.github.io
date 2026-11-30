@@ -22,6 +22,18 @@ thumbnail: ../images/article/126-changshu-confucian-temple-ginkgo-01.jpg
 
 途中还认识了一位刚开始玩玛米亚中画幅胶片相机的摄友。这个时代倒也有意思：当一些人认定胶片已经远去时，我却欣喜地看到，越来越多老相机重新出现在新一代摄影爱好者手中。
 
+:::english
+
+With autumn at its best, I suppose I was bound to follow the crowd a little. I found myself thinking about heading out to photograph the ginkgo leaves.
+
+Someone had recommended the ancient ginkgo tree at Changshu Confucian Temple. It is said to be around five hundred years old, and the temple is usually relatively quiet, making it a pleasant place to wander and take photographs at an unhurried pace.
+
+Looking through the photographs afterwards, I realised that fewer than a third of them actually feature the ginkgo as their main subject. What began as a trip to photograph the tree had somehow turned into a record of the autumn scenery instead. And that was fine by me. It was lovely simply to spend a relaxed autumn afternoon at Changshu Confucian Temple.
+
+Along the way, I also met a fellow photographer who had recently started shooting with a Mamiya medium-format film camera. There is something rather interesting about this moment in time: just when some people believe film photography has had its day, I am delighted to see more and more old cameras finding their way into the hands of a new generation of photography enthusiasts.
+
+:::
+
 {{ image: ../images/article/126-changshu-confucian-temple-ginkgo-01.jpg | 这就是那棵古银杏。它所经历的世纪更迭与岁月轮回，远比我们漫长。 | This is the ancient ginkgo tree. It has witnessed far more turns of the centuries than any of us. }}
 {{ image: ../images/article/126-changshu-confucian-temple-ginkgo-02.jpg | 文庙院子里，几个人正悠闲地晒着太阳。 | A few visitors relax in the sunshine in the temple courtyard. }}
 {{ image: ../images/article/126-changshu-confucian-temple-ginkgo-03.jpg | 从这个角度望去，庙宇屋檐、秋树与红墙相映，构成了一幅和谐的画面。 | From this angle, the temple roof, autumn foliage, and red wall come together in a harmonious scene. }}
