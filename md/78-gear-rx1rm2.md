@@ -22,6 +22,7 @@ RX1R II 是一台非常轻便的全画幅定焦相机。配了带凸起的皮套
 ### Published Work
 
 <!-- AUTO-PUBLISHED-WORK:START -->
+[2026-11-30 常熟文庙的银杏叶与秋景](../article/126-changshu-confucian-temple-ginkgo.html)
 [2026-11-25 外拍活动 NO.019 | 深秋的上海：碎影漫步（下篇）](../article/125-broken-shadows-shanghai-autumn-part2.html)
 [2026-11-24 外拍活动 NO.019 | 深秋的上海：碎影漫步（上篇）](../article/124-broken-shadows-shanghai-autumn.html)
 [2026-11-09 荡口系列003](../article/121-dangkou-003.html)
