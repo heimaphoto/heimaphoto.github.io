@@ -87,6 +87,8 @@ What mattered most was that the AI painted a scene for me.
 
 On a drizzly evening, or on a warm, sunlit afternoon, someone is at home alone. They take a roll of negatives from the dry cabinet, digitize it, and bring the images up on a large computer screen. They look through them slowly, revisiting a time gone by—or remembering someone dear.
 
+That idea made me want to give it a try.
+
 :::
 
 后来，我又建立了如今这套胶卷翻拍系统。经过测试，数字化后的照片质量已经超越了 D4 扫描仪。
@@ -97,7 +99,11 @@ On a drizzly evening, or on a warm, sunlit afternoon, someone is at home alone. 
 
 :::english
 
-That idea made me want to give it a try.
+Later, I put together the film digitizing setup I use today. After testing it, I found that the image quality from the digitized negatives had surpassed that of my D4 scanner.
+
+It also brought back something the AI had said: film negatives are much like digital RAW files, perhaps even better. The negative remains as a physical original, while the ways we interpret it can continue to evolve with time and technology.
+
+Now I can use my new setup to remaster photographs from old rolls of film. Ten years from now, when the technology has advanced again, might I be able to remaster them once more? I don't know. But at least it shows that these small, rectangular pieces of film still hold enormous potential.
 
 :::
 
@@ -109,10 +115,6 @@ That idea made me want to give it a try.
 
 ### About this series
 
-Later, I put together the film digitizing setup I use today. After testing it, I found that the image quality from the digitized negatives had surpassed that of my D4 scanner.
-
-It also brought back something the AI had said: film negatives are much like digital RAW files, perhaps even better. The negative remains as a physical original, while the ways we interpret it can continue to evolve with time and technology.
-
-Now I can use my new setup to remaster photographs from old rolls of film. Ten years from now, when the technology has advanced again, might I be able to remaster them once more? I don't know. But at least it shows that these small, rectangular pieces of film still hold enormous potential.
+In the posts to come, I’ll select photographs from these old negatives, revisit and digitize them one roll at a time, and publish them here under their ROLL archive numbers.
 
 :::
