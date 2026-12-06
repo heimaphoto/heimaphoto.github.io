@@ -1,5 +1,5 @@
 ---
-title: 老胶片系列：开篇（照片待更新）
+title: 老胶片系列：开篇
 date: 2026-12-3
 category: 摄影笔记
 summary: 一次搬家整理，让我重新面对存放多年的胶片底片。于是，我决定把它们重新数字化、归档，也重新看一看那些被时间留住的影像。
@@ -7,9 +7,10 @@ summary_en: While unpacking after a move, I rediscovered the film negatives I ha
 category_slug: photography
 lead: 一次偶然的整理，让我重新发现那些被遗忘的胶片底片。这个系列，便从这里开始：重新翻看、数字化，也重新理解过去拍下的照片。
 lead_en: A chance discovery brought me back to a collection of long-forgotten film negatives. This series begins with revisiting and digitizing them—and with looking at my old photographs in a new light.
+thumbnail: ../images/article/127-vintage-film0-2.jpg
 ---
 
-## 老胶片系列：开篇（照片待更新）
+## 老胶片系列：开篇
 
 我拍过很多胶卷。从胶片摄影一路走到数码相机普及的时代，我也慢慢从胶片转向了数码摄影。用网络上的说法，我是一个胶片、数码双修者。
 
@@ -26,6 +27,8 @@ I have shot many rolls of film. I began taking photographs in the film era and g
 In mid-2026, while unpacking after a move, I happened upon my camera dry cabinet. It was a small, clear glass cabinet containing three film cameras, one digital camera, and—apart from those—mostly film negatives.
 
 :::
+
+{{ image: ../images/article/127-vintage-film0-1.jpg }}
 
 手里拿着厚实的一大摞底片袋，我不禁有些恍惚，这些底片对我还有意义吗？我甚至生出把它们全部扔掉的念头。于是我抽出其中的一两卷，对着亮光想确认一下里面拍了什么。看完之后，忍不住又拿出一两卷继续检查。不知不觉我竟然对着底片看了半天，还是无法确定是否真的可以扔掉。
 
@@ -74,6 +77,8 @@ Eventually, I took the cameras out and tinkered with them. I was glad I did; oth
 Looking at the pile of negatives on my desk, I suddenly wondered whether I could find a way to archive them. On a whim, I asked ChatGPT. To my surprise, it came up with a thorough, carefully organized system. The ROLL004-style labels that will appear in later article titles are part of that archive system.
 
 :::
+
+{{ image: ../images/article/127-vintage-film0-2.jpg }}
 
 关键是，AI 还向我描绘了一个场景。
 
