@@ -13,7 +13,7 @@ thumbnail: ../images/article/128-vintage-film-roll004-06.jpg
 
 ## 老胶片系列：ROLL004 — 2026 Remaster
 
-> Remastered with: [My Film Digitization Setup](article/117-record-my-film-digitization-setup.html)
+> Remastered with: [My Film Digitization Setup](/article/117-record-my-film-digitization-setup.html)
 
 在照片中直接留下当时的时间、地点或事件信息，其实是一件很有意义的事。比如这卷底片，如果不是第一张照片里保留了相关信息，我大概早已忘记它拍摄于哪一年，又记录了什么活动。
 
