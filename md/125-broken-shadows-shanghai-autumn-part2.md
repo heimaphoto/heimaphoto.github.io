@@ -44,3 +44,4 @@ I caught the photograph during her first test run, completely unprepared. Anothe
 {{ image: ../images/article/125-broken-shadows-shanghai-autumn-part2-10.jpg | 很平常的十字路口街景，但我觉得颇为耐看。 | An ordinary street corner, yet one that I find quietly compelling. }}
 {{ image: ../images/article/125-broken-shadows-shanghai-autumn-part2-11.jpg | 我依然被地上的光影吸引，而反方向驶过的自行车与电动车又形成了另一个趣味点。 | Again, I was drawn to the light and shadow on the ground, while a bicycle and an electric scooter moving in the opposite direction added another point of interest. }}
 {{ image: ../images/article/125-broken-shadows-shanghai-autumn-part2-12.jpg | 红色消防栓旁，一对情侣安静地走在光影里。 | Beside a red fire hydrant, a couple walks quietly through the light and shadow. }}
+{{ image: ../images/article/125-broken-shadows-shanghai-autumn-part2-group-photo.jpg | 最后再补一张本次外拍活动的合影。 | Ending the day with a commemorative group shot. }}
