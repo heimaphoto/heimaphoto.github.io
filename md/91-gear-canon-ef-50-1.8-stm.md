@@ -31,6 +31,7 @@ Canon EF 50mm f/1.8 STM 是一支很容易被低估的镜头。
 ### Published Work
 
 <!-- AUTO-PUBLISHED-WORK:START -->
+[2026-12-13 2026外拍人像之秋日的私语-50mm镜头篇](../article/130-2026-autumn-portraits-50mm.html)
 [2026-11-18 苏州寿桃湖芦苇湖岸人像](../article/122-shoutao-lake-portrait.html)
 [2026-11-04 仓街夜景人像时尚篇](../article/119-cangjie-night-portrait.html)
 [2026-09-05 苏州博物馆本馆数码版](../article/99-Suzhou-Museum-Main-Branch-digital.html)
