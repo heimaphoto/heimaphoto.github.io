@@ -1,10 +1,10 @@
 ---
 title: 老胶片系列：开篇
 date: 2026-12-3
-category: 摄影笔记
+category: 老胶片
 summary: 一次搬家整理，让我重新面对存放多年的胶片底片。于是，我决定把它们重新数字化、归档，也重新看一看那些被时间留住的影像。
 summary_en: While unpacking after a move, I rediscovered the film negatives I had stored away for years. I decided to digitize and archive them, and to revisit the images they had preserved.
-category_slug: photography
+category_slug: vintage-film
 lead: 一次偶然的整理，让我重新发现那些被遗忘的胶片底片。这个系列，便从这里开始：重新翻看、数字化，也重新理解过去拍下的照片。
 lead_en: A chance discovery brought me back to a collection of long-forgotten film negatives. This series begins with revisiting and digitizing them—and with looking at my old photographs in a new light.
 thumbnail: ../images/article/127-vintage-film0-2.jpg

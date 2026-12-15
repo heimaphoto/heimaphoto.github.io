@@ -1,10 +1,10 @@
 ---
 title: 老胶片系列：ROLL004 — 2026 Remaster
 date: 2026-12-10
-category: 摄影笔记
+category: 老胶片
 summary: 一卷拍摄于2007年无锡梅园横山动漫艺术节的旧底片，意外留下了当年的时间与活动线索。近二十年后重新翻看，照片唤回了现场，却也提醒我，许多拍摄细节早已随时间遗失。
 summary_en: An old roll of film from the 2007 Hengshan Anime Art Festival at Meiyuan, Wuxi, with the photographs themselves preserving clues to the event and its date. Looking back nearly twenty years later brings the scene to mind, while reminding me how much of the story behind these pictures has faded.
-category_slug: photography
+category_slug: vintage-film
 lead: 有些照片不仅记录了一个瞬间，也替拍摄者保存了当时的时间与地点。这卷拍摄于2007年的底片，让我重新认出了那场几乎被遗忘的活动。
 lead_en: Some photographs do more than capture a moment; they preserve clues about when and where it happened. This roll, shot in 2007, helped me identify an event I had almost completely forgotten.
 location: 梅园·无锡

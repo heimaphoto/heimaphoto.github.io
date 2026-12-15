@@ -68,7 +68,8 @@ gallery:
 
 ```yaml
 生活随想: prose
-摄影笔记: Photography
+摄影笔记: photography
+老胶片: vintage-film
 看的艺术: TheArtOfSeeing
 摄影技术: technology
 七种武器: gear

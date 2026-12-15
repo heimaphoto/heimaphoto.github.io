@@ -8,7 +8,7 @@ category_slug: photography
 lead: 50mm 对我来说几乎已经足够完美，但有时，画面之外仍有值得留下的东西。35mm 带来的不只是更宽的视野，也让我重新想起童年照片里的熟悉透视，并开始尝试让人物与环境共同构成一张照片的叙事。
 lead_en: The 50mm focal length has always felt close to perfect to me. Yet sometimes, there is something worth keeping just beyond its frame. The 35mm view offers more than a wider field of vision: it brings back the familiar perspective of photographs from my childhood, and invites me to let people and their surroundings tell a story together.
 location: 虎丘湿地公园·苏州
-camera: Sony RX1R II
+camera: Rx1RM2
 thumbnail: ../images/article/131-2026-autumn-portraits-35mm-08.jpg
 related:
   - title: 2026外拍人像之秋日的私语-50mm镜头篇
