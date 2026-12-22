@@ -490,3 +490,7 @@ The site should feel like a long-term personal archive, not a temporary template
 5. English body styling must remain quiet and part of the same article: no cards, backgrounds, borders, shadows, or extra web fonts.
 6. Bilingual captions use Chinese-left and English-right columns on larger screens, then Chinese-above and English-below on mobile.
 7. Existing articles without bilingual fields or containers must retain their current generated structure and appearance.
+
+## 18. Journal Article Preview Blocks
+
+Journal article publishing may use an optional `issue` front matter field, rendered below the title. For articles with `category_slug: journal`, reuse the existing `thumbnail` field for both the homepage article card and the top cover image on the article page. Constrain that cover to 380px on desktop and 280px on mobile, preserving its original proportions. Preview images may be grouped in a position-preserving `:::preview` / `:::` body block. Render the block as a responsive grid with three columns on desktop, two on tablet, and one on mobile. Keep images uncropped and proportional, and use the existing article lightbox. Preview blocks must not nest inside English blocks or vice versa. Existing articles without these features retain their current output.

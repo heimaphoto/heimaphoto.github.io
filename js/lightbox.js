@@ -2,6 +2,7 @@
   const imageSelector = [
     ".article-body img:not([data-no-lightbox]):not(.no-lightbox)",
     ".photo-page figure img:not([data-no-lightbox]):not(.no-lightbox)",
+    ".journal-previews img:not([data-no-lightbox]):not(.no-lightbox)",
   ].join(", ");
 
   const images = Array.from(document.querySelectorAll(imageSelector)).filter((image) => {

@@ -231,6 +231,7 @@ def markdown_to_html(markdown, title):
     quote = []
     list_items = []
     english_open = False
+    preview_open = False
     lines = markdown.splitlines()
 
     def render_list_items(items):
@@ -267,17 +268,27 @@ def markdown_to_html(markdown, title):
 
     for line in lines:
         stripped = line.strip()
+        if stripped == ":::preview":
+            flush()
+            if english_open or preview_open:
+                raise ValueError(":::preview 区块不能嵌套")
+            blocks.append('<section class="article-preview-grid">')
+            preview_open = True
+            continue
         if stripped == ":::english":
             flush()
-            if english_open:
-                raise ValueError("English 区块不能嵌套")
+            if english_open or preview_open:
+                raise ValueError("English 和 Preview 区块不能嵌套")
             blocks.append('<section class="article-en" lang="en">\n<p class="article-en-label">ENGLISH</p>')
             english_open = True
             continue
-        if stripped == ":::" and english_open:
+        if stripped == ":::" and (english_open or preview_open):
             flush()
             blocks.append("</section>")
-            english_open = False
+            if preview_open:
+                preview_open = False
+            else:
+                english_open = False
             continue
         if not stripped:
             flush()
@@ -358,6 +369,8 @@ def markdown_to_html(markdown, title):
     flush()
     if english_open:
         raise ValueError("English 区块缺少结束标记 :::")
+    if preview_open:
+        raise ValueError("Preview 区块缺少结束标记 :::")
     return "\n".join(blocks)
 
 
@@ -390,6 +403,7 @@ def parse_article(path):
         "category": data["category"],
         "category_slug": data.get("category_slug", slugify(data["category"])),
         "summary": data["summary"],
+        "issue": data.get("issue", ""),
         "lead": data.get("lead", ""),
         "lead_en": data.get("lead_en", ""),
         "location": data.get("location", ""),
@@ -781,6 +795,13 @@ def render_article(article, prev_article, next_article, gear_by_slug=None):
     lead = f'      <p class="article-lead">{esc(article["lead"])}</p>\n' if article.get("lead") else ""
     if article.get("lead_en"):
         lead += f'      <p class="article-lead article-lead-en" lang="en">{esc(article["lead_en"])}</p>\n'
+    issue = f'      <p class="article-issue">{esc(article["issue"])}</p>\n' if article.get("issue") else ""
+    journal_cover = ""
+    if article["category_slug"] == "journal" and article.get("thumbnail"):
+        journal_cover = (
+            f'      <img class="article-journal-cover" src="{esc(article["thumbnail"])}" '
+            f'alt="{esc(article["title"])} 封面" decoding="async">\n'
+        )
     gallery = ""
     if article.get("gallery"):
         imgs = "\n".join(f'        <img src="{esc(src)}" alt="">' for src in article["gallery"])
@@ -804,8 +825,8 @@ def render_article(article, prev_article, next_article, gear_by_slug=None):
     body = f"""<main>
   <article class="narrow single-column-page">
     <header class="article-header">
-      <h1>{esc(article['title'])}</h1>
-      <p class="meta">{' · '.join(meta_parts)}</p>
+{journal_cover}      <h1>{esc(article['title'])}</h1>
+{issue}      <p class="meta">{' · '.join(meta_parts)}</p>
 {lead}    </header>
     <div class="article-body">
 {article['body']}

@@ -57,6 +57,7 @@ lead_en:
 Optional:
 
 ```yaml
+issue:
 category_slug:
 location:
 camera:
@@ -114,6 +115,8 @@ English text here.
 ```
 
 The publisher renders each container as `<section class="article-en" lang="en">` at exactly that position. It must not match, translate, move, or reorder English content, Chinese content, or images.
+
+Journal articles may use the optional `issue` front matter field. It renders directly below the article title. For articles with `category_slug: journal`, the existing `thumbnail` field is also rendered as the article's top cover image, with a 380px desktop maximum and 280px mobile maximum; it continues to supply the homepage thumbnail. Preview images may be grouped in a `:::preview` / `:::` body block; the publisher renders those images in a responsive grid (three columns on desktop, two on tablet, one on mobile). Preview images use the existing article lightbox. Preview and English blocks cannot be nested.
 
 The article image shortcode accepts an optional English caption while preserving the existing syntax:
 

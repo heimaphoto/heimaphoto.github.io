@@ -8,6 +8,7 @@ summary: 在这里填写首页文章卡片使用的摘要，建议一到两句�
 # category_slug: prose
 # lead: 在这里填写文章页开头导言；不需要时删除这一行。
 # lead_en: English lead shown directly below lead; delete when unused.
+# issue: ISSUE 001 · 2026 (optional Journal issue label, shown below the title)
 # location: 地点；不需要时删除这一行。
 # camera: 相机或器材；不需要时删除这一行。
 # lens:
@@ -31,6 +32,34 @@ summary: 在这里填写首页文章卡片使用的摘要，建议一到两句�
 如果需要在指定位置插入图片，写：
 
 {{ image: ../img/example-01.jpg | 图片说明可选 }}
+
+Journal 文章可选填写 `issue`，发布后显示在文章标题下方：
+
+```yaml
+issue: ISSUE 001 · 2026
+```
+
+Journal 文章使用现有 `thumbnail` 字段填写封面。它会继续用于首页文章卡片，并在 Journal 文章页最上方显示；文章页桌面端最大宽度 380px，手机端 280px，保持原始比例。请同时指定 `category_slug: journal`：
+
+```yaml
+category: 影像志
+category_slug: journal
+thumbnail: ../images/journal/issue-001/cover.webp
+```
+
+Journal 文章中的 Preview 图片可用区块标记，让发布器生成响应式图片网格。区块内每行放一张图片 shortcode；桌面端三列、平板端两列、手机端单列，图片可点击查看大图：
+
+```markdown
+:::preview
+
+{{ image: ../images/journal/issue-001/preview-01.webp | 预览图片说明 }}
+{{ image: ../images/journal/issue-001/preview-02.webp | 预览图片说明 }}
+{{ image: ../images/journal/issue-001/preview-03.webp | 预览图片说明 }}
+
+:::
+```
+
+`:::preview` 与 `:::english` 区块不可互相嵌套。普通文章图片不放入 Preview 区块时，继续使用原有正文图片布局。
 
 双语图片说明可写为：
 
@@ -93,5 +122,9 @@ gear_note: A quiet daily camera.
 Gear 缩略图建议用 1200 × 1200px，放在 `../images/gear/xxx.jpg`。这张图会用于首页文章卡片和 Gear 照片墙，主体尽量居中。
 
 JPG 导出质量 80-85 通常够用。
+
+### Journal 出版物图片
+
+Journal 图片放在 `../images/journal/issue-001/` 等对应刊物目录中，使用 WebP 格式并转换到 sRGB 色彩空间，WebP lossy Quality 85。封面长边 1200px，主预览长边 2400px，辅助预览长边 1600px；所有图片保留原始比例，不裁切。原始 JPG 文件保留。图片由 Affinity Photo 手动导出；Codex 不负责自动转码或压缩 Journal 图片。
 
 也可以写普通 HTML；以 `<` 开头的行会原样输出。

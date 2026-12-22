@@ -64,6 +64,31 @@ gallery:
 
 `camera`、`lens`、`film` 若填写已发布 Gear 页的 slug（如 `rx1rm2`、`planar-50`、`fomapan-100`），文章 meta 会自动链接到对应 Gear 文章，并更新该 Gear 页的 Published Work；未匹配的值会原样显示。
 
+### Journal 文章
+
+Journal 文章使用 `category: 影像志` 和 `category_slug: journal`。`thumbnail` 同时用于首页文章卡片和文章页顶部封面；文章页封面桌面端最大宽度 380px、手机端 280px，并保留原始比例。可选的 `issue` 显示在文章标题下方：
+
+```yaml
+category: 影像志
+category_slug: journal
+thumbnail: ../images/journal/issue-001/cover.webp
+issue: ISSUE 001 · 2026
+```
+
+需要排版为预览网格的图片放在 `:::preview` 与 `:::` 之间，每行使用一条图片 shortcode。发布器会生成桌面三栏、平板两栏、手机单栏布局，并使用现有的大图查看器：
+
+```markdown
+:::preview
+
+{{ image: ../images/journal/issue-001/preview-01.webp | 图片说明 }}
+{{ image: ../images/journal/issue-001/preview-02.webp | 图片说明 }}
+{{ image: ../images/journal/issue-001/preview-03.webp | 图片说明 }}
+
+:::
+```
+
+Preview 区块不能嵌套在 English 区块中，反之亦然。
+
 常用分类：
 
 ```yaml
