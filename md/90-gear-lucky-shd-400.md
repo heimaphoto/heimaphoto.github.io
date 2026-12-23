@@ -58,8 +58,6 @@ ISO 400 的 SHD 400 很适合随手装进一台机械相机或者自动胶片机
 
 ### Published Work
 
-[2026-08-26 虞山古城楼与山前街行摄记](../article/89-Yushan-City-Wall-and-Shanqian-Street.html)
-
 ### 主要参数
 
 - **品牌：** 乐凯 Lucky

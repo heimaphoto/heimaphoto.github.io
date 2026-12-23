@@ -15,6 +15,7 @@
       <a href="../index.html">首页</a>
       <a href="../portfolio/index.html" aria-current="page">摄影作品</a>
       <a href="../gear.html">七种武器</a>
+      <a href="../journal.html">影像志</a>
       <a href="../archive.html">归档</a>
       <a href="../about.html">关于</a>
     </nav>
@@ -30,23 +31,23 @@
   <section class="wrap portfolio-page">
     <div class="portfolio-grid">
       <a class="portfolio-work" href="../photo/5-ExpressWay.html">
-        <img src="../images/photo/5-ExpressWay.jpg" alt="高速公路" decoding="async">
+        <img src="../images/photo/5-ExpressWay.jpg" alt="高速公路" decoding="async" loading="eager" fetchpriority="high">
         <span>高速公路</span>
       </a>
       <a class="portfolio-work" href="../photo/4-Abandoned-Blue-Cat.html">
-        <img src="../images/photo/4-Abandoned-Blue-Cat.jpg" alt="红色汽车尾灯倒影中被遗弃的蓝猫" decoding="async">
+        <img src="../images/photo/4-Abandoned-Blue-Cat.jpg" alt="红色汽车尾灯倒影中被遗弃的蓝猫" decoding="async" loading="lazy">
         <span>红色汽车尾灯倒影中被遗弃的蓝猫</span>
       </a>
       <a class="portfolio-work" href="../photo/3-Rainy-Night-Aperture.html">
-        <img src="../images/photo/3-Rainy-Night-Aperture.jpg" alt="雨夜光圈" decoding="async">
+        <img src="../images/photo/3-Rainy-Night-Aperture.jpg" alt="雨夜光圈" decoding="async" loading="lazy">
         <span>雨夜光圈</span>
       </a>
       <a class="portfolio-work" href="../photo/1-On-The-Way.html">
-        <img src="../images/photo/1-On-The-Way.jpg" alt="在路上的夜色中" decoding="async">
+        <img src="../images/photo/1-On-The-Way.jpg" alt="在路上的夜色中" decoding="async" loading="lazy">
         <span>在路上的夜色中</span>
       </a>
       <a class="portfolio-work" href="../photo/2-Metro-SuZhou.html">
-        <img src="../images/photo/2-Metro-SuZhou-01.jpg" alt="地铁，在苏州" decoding="async">
+        <img src="../images/photo/2-Metro-SuZhou-01.jpg" alt="地铁，在苏州" decoding="async" loading="lazy">
         <span>地铁，在苏州</span>
       </a>
     </div>
@@ -57,6 +58,7 @@
     <p>© 2026 Heima Photo. Built quietly with static HTML.</p>
   </div>
 </footer>
+<script src="../js/image-loader.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "700cc8d414ac47d0ad427d81051c40c3"}'></script>
 <!-- End Cloudflare Web Analytics -->

@@ -15,6 +15,7 @@
       <a href="../index.html">首页</a>
       <a href="../portfolio/index.html">摄影作品</a>
       <a href="../gear.html">七种武器</a>
+      <a href="../journal.html">影像志</a>
       <a href="../archive.html">归档</a>
       <a href="../about.html">关于</a>
     </nav>
@@ -39,7 +40,7 @@
 <p>The migration did not produce a noticeable improvement in access speed for visitors in mainland China. Nevertheless, Cloudflare has a global network infrastructure and offers services including DNS management, reverse proxying, caching, and security protection. Since HEIMA PHOTO is intended for visitors around the world, moving DNS hosting to Cloudflare still has its advantages.</p>
 <p>My original goal was to use Cloudflare&#x27;s global network to improve slow page loads and unreliable image loading when accessing GitHub Pages from mainland China. Qwen had previously suggested enabling Cloudflare&#x27;s proxy to improve this experience. Whether that would work well in practice, however, needed to be tested on my own network.</p>
 </section>
-<figure><img src="../images/article/129-migrate-dns-to-cloudflare-1.png" alt="" decoding="async"></figure>
+<figure><img src="../images/article/129-migrate-dns-to-cloudflare-1.png" alt="" decoding="async" loading="eager" fetchpriority="high"></figure>
 <h2>实际测试：开启代理后反而更慢</h2>
 <p>迁移完成后，我分别测试了开启和关闭 Cloudflare 代理时的网站访问表现。结果是：在我的测试环境中，国内访问速度并没有明显改善；尤其是开启“小黄云”代理（Proxied）后，页面加载反而更慢。</p>
 <p>进一步检查连接情况时，我发现开启代理后，Cloudflare 为这次访问分配的接入数据中心并不是地理位置上最近的节点，而是美国的节点。关闭代理后，浏览器则直接连接 GitHub Pages；当时的网络路由测试显示，连接落在新加坡方向。结合实际打开网页和加载图片的体验，关闭 Cloudflare 代理反而更快。</p>
@@ -53,8 +54,8 @@
 <p>There is an important caveat: Cloudflare uses an Anycast network, and the data center that handles a request is not determined by geographical distance alone. An ISP&#x27;s routing and peering arrangements, as well as current network conditions, can all affect the route. The data center and performance observed here therefore reflect only my tests at a particular time and on a particular network; they should not be taken as representative of every visitor in mainland China.</p>
 <p>For now, my configuration is as follows: <strong>Cloudflare hosts the domain&#x27;s DNS records, but the website record remains DNS only (the gray cloud), so HTTP/HTTPS traffic does not pass through Cloudflare&#x27;s proxy.</strong> In other words, this migration changed the DNS provider; it did not put the website&#x27;s traffic behind Cloudflare&#x27;s CDN.</p>
 </section>
-<figure><img src="../images/article/129-migrate-dns-to-cloudflare-2.png" alt="" decoding="async"></figure>
-<figure><img src="../images/article/129-migrate-dns-to-cloudflare-3.png" alt="" decoding="async"></figure>
+<figure><img src="../images/article/129-migrate-dns-to-cloudflare-2.png" alt="" decoding="async" loading="lazy"></figure>
+<figure><img src="../images/article/129-migrate-dns-to-cloudflare-3.png" alt="" decoding="async" loading="lazy"></figure>
 <h2>后续观察</h2>
 <p>这次测试只是当前网络环境下的一次实际比较，并不意味着 Cloudflare 代理在所有地区或所有网络中都会更慢。Cloudflare 的网络路由和节点调度也可能随网络状况而变化。</p>
 <p>我会继续关注网站在不同网络环境下的访问表现，再决定是否启用代理或调整相关配置。对 HEIMA PHOTO 来说，配置是否先进并不是最重要的，稳定、实际有效的访问体验才是最终目标。</p>
@@ -83,6 +84,7 @@
   </div>
 </footer>
 <script src="../js/lightbox.js" defer></script>
+<script src="../js/image-loader.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "700cc8d414ac47d0ad427d81051c40c3"}'></script>
 <!-- End Cloudflare Web Analytics -->

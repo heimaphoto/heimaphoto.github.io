@@ -47,7 +47,7 @@ category_slug: journal
 thumbnail: ../images/journal/issue-001/cover.webp
 ```
 
-Journal 文章中的 Preview 图片可用区块标记，让发布器生成响应式图片网格。区块内每行放一张图片 shortcode；桌面端三列、平板端两列、手机端单列，图片可点击查看大图：
+Journal 文章中的 Preview 图片可用区块标记，让发布器生成响应式图片网格。每组固定放三张图片，每行一张图片 shortcode；桌面和平板端三列，手机端两列，窄屏单列，图片可点击查看大图。Preview 专用图片应由摄影师在导出时完成构图裁切，并统一导出为 1600 × 1067 px WebP：
 
 ```markdown
 :::preview

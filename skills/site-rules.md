@@ -483,8 +483,8 @@ The site should feel like a long-term personal archive, not a temporary template
 
 ## 17. Bilingual Article Detail Rules
 
-1. Bilingual support applies only to article detail pages. Homepage cards continue to use the existing Chinese title and summary and must keep their current layout.
-2. `lead_en` is optional and renders directly below `lead`; missing English content must leave no empty space.
+1. Bilingual support applies to article detail pages and the Journal homepage's Last Issue text. Homepage article cards continue to use the existing Chinese title and summary and must keep their current layout.
+2. `lead_en` is optional and renders directly below `lead` on article pages and the Journal homepage; missing English content must leave no empty space.
 3. English body content is author-positioned with `:::english` and `:::`. The publisher must preserve the exact Markdown order and must not translate, match, split, or move body content or images.
 4. The image shortcode may include a third field for an English caption: `{{ image: path | 中文说明 | English caption }}`. The existing one-caption form remains unchanged.
 5. English body styling must remain quiet and part of the same article: no cards, backgrounds, borders, shadows, or extra web fonts.
@@ -493,4 +493,12 @@ The site should feel like a long-term personal archive, not a temporary template
 
 ## 18. Journal Article Preview Blocks
 
-Journal article publishing may use an optional `issue` front matter field, rendered below the title. For articles with `category_slug: journal`, reuse the existing `thumbnail` field for both the homepage article card and the top cover image on the article page. Constrain that cover to 380px on desktop and 280px on mobile, preserving its original proportions. Preview images may be grouped in a position-preserving `:::preview` / `:::` body block. Render the block as a responsive grid with three columns on desktop, two on tablet, and one on mobile. Keep images uncropped and proportional, and use the existing article lightbox. Preview blocks must not nest inside English blocks or vice versa. Existing articles without these features retain their current output.
+Journal article publishing may use an optional `issue` front matter field, rendered below the title. For articles with `category_slug: journal`, reuse the existing `thumbnail` field for both the homepage article card and the top cover image on the article page. Constrain that cover to 380px on desktop and 280px on mobile, preserving its original proportions. Preview images may be grouped in position-preserving `:::preview` / `:::` body blocks; each group must contain exactly three images. Use the same three-column grid for article previews and the Journal homepage issue previews, with equal image area and consistent spacing. Keep the 3:2 images proportional, and use the existing article lightbox. Preview blocks must not nest inside English blocks or vice versa. Existing articles without these features retain their current output.
+
+Preview-specific image exports use WebP at exactly 1600 × 1067 px. Photographers choose and apply the 3:2 crop during export; CSS handles layout and should not make composition decisions. Preserve existing image paths, lazy loading, and lightbox behavior.
+
+The `journal` category uses the standalone `journal.html` page. Archive links, category navigation, and article category metadata for Journal articles must point there; do not generate a separate `category/journal.html` page.
+
+Publishing an article rebuilds the Journal homepage's marked Last Issue and Inside This Issue sections from the most recent article with `category_slug: journal`. Use its `issue`, `title`, `thumbnail`, `lead`, optional `lead_en`, and the first `:::preview` group. Keep the Journal introduction and surrounding page shell intact.
+
+Image loading is staged site-wide: the first image on a page loads eagerly at high priority; other images start with native lazy loading. After the page load event, the local image loader promotes remaining images to eager, low-priority loading during a browser idle callback, with a short timer fallback where idle callbacks are unavailable. This lets them load without scrolling. Respect the browser's Save Data preference.

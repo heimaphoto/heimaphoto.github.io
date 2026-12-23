@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import hashlib
 import html
+import os
 import re
 import sys
 from collections import defaultdict
@@ -169,7 +170,12 @@ def render_gear_meta_value(value, gear_by_slug):
 
 def render_category_meta_value(article):
     """Render the article category as a link from an article-detail page."""
-    href = "../gear.html" if article["category_slug"] == "gear" else f'../category/{article["category_slug"]}.html'
+    if article["category_slug"] == "gear":
+        href = "../gear.html"
+    elif article["category_slug"] == "journal":
+        href = "../journal.html"
+    else:
+        href = f'../category/{article["category_slug"]}.html'
     return f'<a href="{esc(href)}">{esc(article["category"])}</a>'
 
 
@@ -232,6 +238,7 @@ def markdown_to_html(markdown, title):
     list_items = []
     english_open = False
     preview_open = False
+    preview_image_count = 0
     lines = markdown.splitlines()
 
     def render_list_items(items):
@@ -272,8 +279,9 @@ def markdown_to_html(markdown, title):
             flush()
             if english_open or preview_open:
                 raise ValueError(":::preview 区块不能嵌套")
-            blocks.append('<section class="article-preview-grid">')
+            blocks.append('<section class="preview-grid">')
             preview_open = True
+            preview_image_count = 0
             continue
         if stripped == ":::english":
             flush()
@@ -284,6 +292,10 @@ def markdown_to_html(markdown, title):
             continue
         if stripped == ":::" and (english_open or preview_open):
             flush()
+            if preview_open and preview_image_count != 3:
+                raise ValueError(
+                    f"Preview 区块必须恰好包含 3 张图片，当前为 {preview_image_count} 张"
+                )
             blocks.append("</section>")
             if preview_open:
                 preview_open = False
@@ -310,6 +322,9 @@ def markdown_to_html(markdown, title):
         inline_image = re.match(r"^\{\{\s*image:\s*(.+?)\s*\}\}$", stripped)
         if inline_image:
             flush()
+            if preview_open:
+                preview_image_count += 1
+            loading_attr = ' loading="lazy"' if preview_open else ""
             raw = inline_image.group(1).strip()
             if "|" in raw:
                 parts = [part.strip() for part in raw.split("|", 2)]
@@ -320,31 +335,34 @@ def markdown_to_html(markdown, title):
                 src, caption, caption_en = raw, "", ""
             if caption and caption_en:
                 blocks.append(
-                    '<figure><img src="{src}" alt="{caption}"><figcaption class="bilingual-caption">'
+                    '<figure><img src="{src}" alt="{caption}"{loading_attr}><figcaption class="bilingual-caption">'
                     '<span class="caption-zh">{caption}</span>'
                     '<span class="caption-en" lang="en">{caption_en}</span>'
                     "</figcaption></figure>".format(
-                        src=esc(src), caption=esc(caption), caption_en=esc(caption_en)
+                        src=esc(src), caption=esc(caption), caption_en=esc(caption_en), loading_attr=loading_attr
                     )
                 )
             elif caption or caption_en:
                 visible_caption = caption or caption_en
                 lang = ' lang="en"' if caption_en and not caption else ""
                 blocks.append(
-                    '<figure><img src="{src}" alt="{caption}"><figcaption{lang}>{caption}</figcaption></figure>'.format(
-                        src=esc(src), caption=esc(visible_caption), lang=lang
+                    '<figure><img src="{src}" alt="{caption}"{loading_attr}><figcaption{lang}>{caption}</figcaption></figure>'.format(
+                        src=esc(src), caption=esc(visible_caption), lang=lang, loading_attr=loading_attr
                     )
                 )
             else:
-                blocks.append(f'<figure><img src="{esc(src)}" alt=""></figure>')
+                blocks.append(f'<figure><img src="{esc(src)}" alt=""{loading_attr}></figure>')
             continue
         image = re.match(r"!\[(.*?)\]\((.*?)\)", stripped)
         if image:
             flush()
+            if preview_open:
+                preview_image_count += 1
+            loading_attr = ' loading="lazy"' if preview_open else ""
             alt, src = image.groups()
             blocks.append(
-                '<figure><img src="{src}" alt="{alt}"><figcaption>{alt}</figcaption></figure>'.format(
-                    src=esc(src), alt=esc(alt)
+                '<figure><img src="{src}" alt="{alt}"{loading_attr}><figcaption>{alt}</figcaption></figure>'.format(
+                    src=esc(src), alt=esc(alt), loading_attr=loading_attr
                 )
             )
             continue
@@ -375,15 +393,44 @@ def markdown_to_html(markdown, title):
 
 
 def ensure_async_image_decoding(markup):
-    """Apply the site-wide decoding default to rendered image elements."""
+    """Set lazy loading by default and eagerly prioritize the first page image."""
+    def set_attribute(tag, name, value):
+        pattern = re.compile(r'\s+' + re.escape(name) + r'\s*=\s*(["\']).*?\1', re.I | re.S)
+        if pattern.search(tag):
+            return pattern.sub(f' {name}="{value}"', tag, count=1)
+        return tag[:-1] + f' {name}="{value}">'
+
     def update(match):
         tag = match.group(0)
-        attr = re.compile(r'\s+decoding\s*=\s*(["\'])(.*?)\1', re.I | re.S)
-        if attr.search(tag):
-            return attr.sub(' decoding="async"', tag, count=1)
-        return tag[:-1] + ' decoding="async">'
+        tag = set_attribute(tag, "decoding", "async")
+        return set_attribute(tag, "loading", "lazy")
 
-    return re.sub(r'<img\b[^>]*>', update, markup, flags=re.I | re.S)
+    markup = re.sub(r'<img\b[^>]*>', update, markup, flags=re.I | re.S)
+    def promote_first(match):
+        tag = set_attribute(match.group(0), "loading", "eager")
+        return set_attribute(tag, "fetchpriority", "high")
+
+    return re.sub(r'<img\b[^>]*>', promote_first, markup, count=1, flags=re.I | re.S)
+
+
+def apply_legacy_image_loading():
+    """Apply the shared image policy to legacy HTML pages outside the publisher templates."""
+    for path in ROOT.rglob("*"):
+        if path.suffix.lower() not in {".html", ".htm"} or ".git" in path.parts:
+            continue
+        raw = path.read_bytes()
+        if b"<img" not in raw.lower():
+            continue
+        text = raw.decode("latin-1")
+        text = ensure_async_image_decoding(text)
+        if "js/image-loader.js" not in text:
+            loader_path = Path(os.path.relpath(ROOT / "js" / "image-loader.js", path.parent)).as_posix()
+            script = f'<script src="{loader_path}" defer></script>'
+            body_end = re.search(r"</body\s*>", text, re.I)
+            html_end = re.search(r"</html\s*>", text, re.I)
+            insertion = body_end.start() if body_end else (html_end.start() if html_end else len(text))
+            text = text[:insertion] + script + "\n" + text[insertion:]
+        path.write_bytes(text.encode("latin-1"))
 
 
 def parse_article(path):
@@ -403,6 +450,7 @@ def parse_article(path):
         "category": data["category"],
         "category_slug": data.get("category_slug", slugify(data["category"])),
         "summary": data["summary"],
+        "summary_en": data.get("summary_en", ""),
         "issue": data.get("issue", ""),
         "lead": data.get("lead", ""),
         "lead_en": data.get("lead_en", ""),
@@ -478,6 +526,7 @@ def header(active="", depth=0):
         ("index.html", "首页", "index"),
         ("portfolio/index.html", "摄影作品", "portfolio"),
         ("gear.html", "七种武器", "gear"),
+        ("journal.html", "影像志", "journal"),
         ("archive.html", "归档", "archive"),
         ("about.html", "关于", "about"),
     ]
@@ -509,6 +558,7 @@ def page(title, body, active="", depth=0, description=DESCRIPTION, lightbox=Fals
     if lightbox:
         js = "../" * depth + "js/lightbox.js"
         lightbox_script = f'\n<script src="{js}" defer></script>'
+    image_loader_script = f'\n<script src="{"../" * depth}js/image-loader.js" defer></script>'
     analytics_script = """<!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "700cc8d414ac47d0ad427d81051c40c3"}'></script>
 <!-- End Cloudflare Web Analytics -->"""
@@ -524,7 +574,7 @@ def page(title, body, active="", depth=0, description=DESCRIPTION, lightbox=Fals
 <body>
 {header(active, depth)}
 {body}
-{footer(depth)}{lightbox_script}
+{footer(depth)}{lightbox_script}{image_loader_script}
 {analytics_script}
 </body>
 </html>
@@ -540,6 +590,78 @@ def preserve_block(path, start, end, fallback):
     if not match:
         return fallback
     return start + match.group(1) + end
+
+
+def render_journal_latest(article):
+    issue = article.get("issue") or f"ISSUE · {article['date'].year}"
+    lead_parts = []
+    if article.get("lead"):
+        lead_parts.append(f'        <p class="journal-summary journal-summary-zh">{esc(article["lead"])}</p>')
+    if article.get("lead_en"):
+        lead_parts.append(
+            f'        <p class="journal-summary journal-summary-en" lang="en">{esc(article["lead_en"])}</p>'
+        )
+    lead_html = "\n".join(lead_parts)
+    cover = root_image_path(article.get("thumbnail", ""))
+    if not cover:
+        raise ValueError(f"Journal article {article['source']} requires a thumbnail for the Journal homepage")
+    aria_label = f"View {issue}: {article['title']}"
+    latest = f'''  <section class="wrap journal-section journal-latest" aria-labelledby="latest-issue-title">
+    <h2 id="latest-issue-title">Latest Issue</h2>
+    <a class="journal-feature" href="/{esc(article["url"])}" aria-label="{esc(aria_label)}">
+      <img class="journal-cover" src="{esc(cover)}" alt="{esc(article["title"])} 封面" decoding="async">
+      <div class="journal-feature-copy">
+        <p class="journal-meta">{esc(issue)}</p>
+        <h3>{esc(article["title"])}</h3>
+{lead_html}
+        <span class="journal-view-link">View Issue <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </section>'''
+
+    preview_match = re.search(r'<section class="preview-grid">(.*?)</section>', article["body"], re.S)
+    if not preview_match:
+        return latest
+    images = []
+    for tag in re.findall(r'<img\b[^>]*>', preview_match.group(1), re.I | re.S):
+        src_match = re.search(r'\bsrc="([^"]*)"', tag, re.I)
+        if not src_match:
+            continue
+        alt_match = re.search(r'\balt="([^"]*)"', tag, re.I)
+        src = root_image_path(html.unescape(src_match.group(1)))
+        alt = html.unescape(alt_match.group(1)) if alt_match else ""
+        if not alt:
+            alt = f"{article['title']} 预览图片 {len(images) + 1}"
+        images.append(
+            f'      <figure class="journal-preview"><img src="{esc(src)}" alt="{esc(alt)}" '
+            'width="1600" height="1067" loading="lazy" decoding="async"></figure>'
+        )
+    inside = ""
+    if images:
+        inside = f'''\n\n  <section class="wrap journal-section journal-inside" aria-labelledby="inside-issue-title">
+    <h2 id="inside-issue-title">Inside This Issue</h2>
+    <div class="journal-previews preview-grid">
+{chr(10).join(images)}
+    </div>
+  </section>'''
+    return latest + inside
+
+
+def update_journal_home(articles):
+    journal_articles = [article for article in articles if article["category_slug"] == "journal"]
+    if not journal_articles:
+        return
+    latest = max(journal_articles, key=lambda article: (article["date"], article["slug"]))
+    path = ROOT / "journal.html"
+    text = path.read_text(encoding="utf-8")
+    start = "<!-- JOURNAL-LATEST-ISSUE:START -->"
+    end = "<!-- JOURNAL-LATEST-ISSUE:END -->"
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+    if not pattern.search(text):
+        raise ValueError(f"{path} 缺少自动生成区块标记")
+    replacement = start + "\n" + render_journal_latest(latest) + "\n" + end
+    text = pattern.sub(lambda _: replacement, text, count=1)
+    path.write_text(ensure_async_image_decoding(text), encoding="utf-8")
 
 
 def render_post_card(article):
@@ -653,7 +775,12 @@ def grouped(articles):
 def archive_entries(articles, photo_works):
     entries = []
     for article in articles:
-        label_url = "gear.html" if article["category_slug"] == "gear" else f"category/{article['category_slug']}.html"
+        if article["category_slug"] == "gear":
+            label_url = "gear.html"
+        elif article["category_slug"] == "journal":
+            label_url = "journal.html"
+        else:
+            label_url = f"category/{article['category_slug']}.html"
         entries.append(
             {
                 "date": article["date"],
@@ -684,7 +811,12 @@ def render_category_sidebar(categories, category_slugs):
     rows = []
     for cat in categories:
         cat_slug = category_slugs.get(cat, slugify(cat))
-        href = "gear.html" if cat_slug == "gear" else f"category/{cat_slug}.html"
+        if cat_slug == "gear":
+            href = "gear.html"
+        elif cat_slug == "journal":
+            href = "journal.html"
+        else:
+            href = f"category/{cat_slug}.html"
         rows.append(
             f'      <li><a href="{href}">{esc(cat)}</a><span>{esc(CATEGORY_EN.get(cat, cat_slug))}</span></li>'
         )
@@ -1208,15 +1340,20 @@ def publish(target=None):
         by_category[article["category"]].append(article)
     for category in categories:
         category_slug = category_slugs.get(category, slugify(category))
-        if category_slug == "gear":
+        if category_slug in {"gear", "journal"}:
             continue
         if category == "看的艺术":
             html_text = render_the_art_archive()
         else:
             html_text = render_category_page(category, by_category.get(category, []))
         (CATEGORY_DIR / f"{category_slug}.html").write_text(ensure_async_image_decoding(html_text), encoding="utf-8")
+    obsolete_journal_category = CATEGORY_DIR / "journal.html"
+    if obsolete_journal_category.exists():
+        obsolete_journal_category.unlink()
     for work in photo_works:
         (PHOTO_DIR / f"{work['slug']}.html").write_text(ensure_async_image_decoding(render_photo_detail(work, gear_by_slug)), encoding="utf-8")
+    update_journal_home(articles)
+    apply_legacy_image_loading()
     print(f"Published {len(articles)} article(s), {len(photo_works)} photo work(s).")
 
 

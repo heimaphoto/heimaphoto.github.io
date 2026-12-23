@@ -1,97 +1,56 @@
 ---
-title: 在这里填写文章标题
-date: 2026-06-11
-category: 生活随想
-summary: 在这里填写首页文章卡片使用的摘要，建议一到两句话。
-# summary_en: english summary。
-# 文章页中此分类会自动链接到对应的分类归档页。
-# category_slug: prose
-# lead: 在这里填写文章页开头导言；不需要时删除这一行。
-# lead_en: English lead shown directly below lead; delete when unused.
-# location: 地点；不需要时删除这一行。
-# camera: 相机或器材；不需要时删除这一行。
-# lens:
-# film:
-# thumbnail: ../img/example.jpg
-# 七种武器 / Gear 文章：
-# category: 七种武器
-# thumbnail: ../images/gear/xxx.jpg
-# gear_note: 照片墙 hover 里显示的简短描述；不写则使用 summary。
-# related:
-#   - title: 相关文章标题
-#     url: ../article/example.html
+title: HEIMA PHOTO 2026 年度回顾摄影集
+date: 2026-12-23
+category: 影像志
+summary: HEIMA PHOTO 影像志第一期，以年度摄影集的形式回顾 2026 年的拍摄与创作。从地点纪实、人像摄影到老胶片整理与摄影记录，收录这一年值得留存的影像与思考。
+summary_en: The first issue of HEIMA PHOTO Journal looks back on a year of photography and creative work. From documentary photographs and portraits to remastered film and photography notes, it brings together images and reflections from 2026.
+category_slug: journal
+lead: 《HEIMA PHOTO 2026 年度回顾摄影集》是 HEIMA PHOTO「影像志」栏目的第一期。它以年度回顾为线索，整理这一年在不同地点、人物与摄影实践中留下的影像，也记录拍摄之外的尝试与思考。
+lead_en: HEIMA PHOTO 2026 is the first issue of the HEIMA PHOTO Journal. Bringing together photographs made across different places and encounters, this annual collection also documents the experiments and reflections that shaped the year.
+issue: ISSUE 001 · 2026
+thumbnail: ../images/journal/issue-001/cover.webp
 ---
 
-## 在这里填写文章标题
+## HEIMA PHOTO 2026 年度回顾摄影集
 
-正文从这里开始。
+### About this issue
 
-可以直接写普通段落。段落之间空一行。
+《HEIMA PHOTO 2026 年度回顾摄影集》是新设栏目「影像志」的第一期刊物。
 
-如果需要在指定位置插入图片，写：
+这本摄影集以 2026 年的拍摄与创作为线索，选取了地点与纪实、人像摄影、老胶片整理，以及摄影记录与器材等方面的内容。它并不试图收录这一年拍摄的所有照片，而是从中挑选值得重新观看和留存的影像，串联起这一年的观察、经历与创作轨迹。
 
-{{ image: ../img/example-01.jpg | 图片说明可选 }}
+「影像志」将作为 HEIMA PHOTO 的一项长期内容计划继续更新。未来，部分具有独立主题和完整叙事的专题系列，也将陆续整理成刊物，并在条件成熟时推出实体版本。
 
-双语图片说明可写为：
-
-{{ image: ../img/example-01.jpg | 中文图片说明 | English caption }}
-
-英文正文区块可以插在正文任意位置，也可以重复使用：
+本刊内容及照片均为个人原创，主要用于个人作品整理、展示与交流，不作商业用途。
 
 :::english
 
-English text here.
+*HEIMA PHOTO 2026* is the first publication in the newly launched HEIMA PHOTO Journal.
+
+Organized around the photographs and creative work of 2026, this issue brings together selections from documentary photography and portraits, as well as remastered film photographs and notes on photography and equipment. Rather than attempting to include every photograph made during the year, it focuses on images worth revisiting and preserving—tracing a year of observation, experiences, and creative exploration.
+
+The Journal will continue as an ongoing project on HEIMA PHOTO. In the future, selected projects with distinct themes and coherent narratives may also be developed into individual publications, with print editions to follow when feasible.
+
+All photographs and content in this publication are original personal work. They are presented for personal archiving, portfolio display, and sharing, and are not intended for commercial use.
 
 :::
 
-如果需要小标题，可以这样写：
+### Contents
 
-## 小标题
+- **Places & Documentary** — 地点与纪实
+- **Portraits** — 人像摄影
+- **Remastered Film** — 老胶片系列
+- **Photography Notes** — 摄影记录与器材
 
-继续写正文。
+### Preview
 
-## 支持格式速记
+:::preview
+{{ image: ../images/journal/issue-001/preview-01.webp }}
+{{ image: ../images/journal/issue-001/preview-02.webp }}
+{{ image: ../images/journal/issue-001/preview-03.webp }}
+:::
 
-段落：普通文字即可，段落之间空一行。
+### Publication
 
-链接：[链接文字](https://example.com)
-
-引用：每一行引用前都加 `>`，例如：
-
-> 这是引用第一行
-> 这是引用第二行
-
-图片：
-
-{{ image: ../img/example-01.jpg | 图片说明可选 }}
-
-- 一级项目
-- 一级项目
-  - 二级项目
-
-## 七种武器 / Gear 文章速记
-
-分类写 `category: 七种武器`，发布后会进入归档页；归档里的“七种武器”链接会指向 `gear.html` 照片墙，不生成单独的 `category/gear.html`。
-
-缩略图建议放在 `../images/gear/xxx.jpg`，并在 front matter 写：
-
-```yaml
-thumbnail: ../images/gear/xxx.jpg
-gear_note: A quiet daily camera.
-```
-
-同一张 `thumbnail` 可能同时出现在首页文章卡片和 Gear 照片墙。首页按 4:3 显示，Gear 照片墙按 1:1 显示，都会用 `object-fit: cover` 裁切；选图时尽量让主体居中并留一点边。
-
-发布 Gear 文章后，`gear.html` 的照片墙会自动读取真实 Gear 文章的链接、标题和 `thumbnail`。只要存在至少一篇真实 Gear 文章，照片墙就不再显示占位符。hover 第二行优先使用 `gear_note`；如果没有写 `gear_note`，就使用 `summary`。
-
-## 文章图片尺寸建议
-
-普通文章正文图片：长边约 1400px。横图可用 1400px 宽，竖图可用 1200-1400px 高。
-
-文章详情页图片会自动支持点击全屏查看；小图标或不想放大的图片，可用原始 HTML 写 `<img class="no-lightbox" src="../img/icon.png" alt="">` 或 `<img data-no-lightbox src="../img/icon.png" alt="">` 排除。
-
-Gear 缩略图建议用 1200 × 1200px，放在 `../images/gear/xxx.jpg`。这张图会用于首页文章卡片和 Gear 照片墙，主体尽量居中。
-
-JPG 导出质量 80-85 通常够用。
-
-也可以写普通 HTML；以 `<` 开头的行会原样输出。
+- **PDF Edition** · [Download the PDF](/images/journal/issue-001/HEIMA-PHOTO-2026-web.pdf)
+- **Print Edition** · Coming soon

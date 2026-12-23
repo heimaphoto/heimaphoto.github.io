@@ -424,6 +424,10 @@ a:hover { color: var(--accent); }
   color: var(--muted);
 }
 
+.journal-summary-en {
+  margin-top: 8px;
+}
+
 .journal-view-link {
   display: inline-block;
   margin-top: 20px;
@@ -431,25 +435,29 @@ a:hover { color: var(--accent); }
   font-weight: 600;
 }
 
-.journal-previews {
+.preview-grid,
+.article-preview-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 16px;
+  margin: 2em 0;
 }
 
-.journal-preview {
+.preview-grid figure,
+.article-preview-grid figure {
+  aspect-ratio: 3 / 2;
   min-width: 0;
   margin: 0;
+  overflow: hidden;
 }
 
-.journal-preview img {
+.preview-grid img,
+.article-preview-grid img {
+  display: block;
+  height: 100%;
   width: 100%;
-  height: auto;
-}
-
-.journal-preview-main {
-  grid-column: 1 / -1;
+  object-fit: cover;
 }
 
 .journal-section[hidden] {
@@ -755,25 +763,6 @@ a:hover { color: var(--accent); }
   padding: 0;
   border: 0;
   background: transparent;
-}
-
-.article-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 16px;
-  margin: 2em 0;
-}
-
-.article-preview-grid figure {
-  min-width: 0;
-  margin: 0;
-}
-
-.article-preview-grid img {
-  display: block;
-  height: auto;
-  width: 100%;
 }
 
 .article-body figcaption {
@@ -1237,17 +1226,8 @@ a:hover { color: var(--accent); }
     gap: 28px;
   }
 
-  .journal-previews {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
   .article-body {
     padding: 28px;
-  }
-
-  .article-preview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
 }
@@ -1288,18 +1268,10 @@ a:hover { color: var(--accent); }
     width: 100%;
   }
 
-  .journal-previews {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .journal-preview-main {
-    grid-column: 1;
-  }
-
+  .preview-grid,
   .article-preview-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .hero h1,
@@ -1424,5 +1396,12 @@ a:hover { color: var(--accent); }
 
   .image-lightbox-next {
     right: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .preview-grid,
+  .article-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

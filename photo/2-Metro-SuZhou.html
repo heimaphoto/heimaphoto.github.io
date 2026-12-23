@@ -15,6 +15,7 @@
       <a href="../index.html">首页</a>
       <a href="../portfolio/index.html">摄影作品</a>
       <a href="../gear.html">七种武器</a>
+      <a href="../journal.html">影像志</a>
       <a href="../archive.html">归档</a>
       <a href="../about.html">关于</a>
     </nav>
@@ -27,9 +28,9 @@
       <h1>地铁，在苏州</h1>
       <p class="photo-subtitle">苏州，下班后的地铁站，慵闲、孤独、茫然。</p>
     </section>
-    <figure class="photo-hero"><img src="../images/photo/2-Metro-SuZhou-01.jpg" alt="地铁，在苏州 1" decoding="async"></figure>
-    <figure class="photo-frame"><img src="../images/photo/2-Metro-SuZhou-02.jpg" alt="地铁，在苏州 2" decoding="async"></figure>
-    <figure class="photo-frame"><img src="../images/photo/2-Metro-SuZhou-03.jpg" alt="地铁，在苏州 3" decoding="async"></figure>
+    <figure class="photo-hero"><img src="../images/photo/2-Metro-SuZhou-01.jpg" alt="地铁，在苏州 1" decoding="async" loading="eager" fetchpriority="high"></figure>
+    <figure class="photo-frame"><img src="../images/photo/2-Metro-SuZhou-02.jpg" alt="地铁，在苏州 2" decoding="async" loading="lazy"></figure>
+    <figure class="photo-frame"><img src="../images/photo/2-Metro-SuZhou-03.jpg" alt="地铁，在苏州 3" decoding="async" loading="lazy"></figure>
     <section class="photo-info">
       <dl class="photo-meta">
         <div><dt>Date</dt><dd>Around 2021</dd></div>
@@ -56,6 +57,7 @@
   </div>
 </footer>
 <script src="../js/lightbox.js" defer></script>
+<script src="../js/image-loader.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "700cc8d414ac47d0ad427d81051c40c3"}'></script>
 <!-- End Cloudflare Web Analytics -->

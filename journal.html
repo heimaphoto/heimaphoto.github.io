@@ -16,6 +16,7 @@
       <a href="index.html">首页</a>
       <a href="portfolio/index.html">摄影作品</a>
       <a href="gear.html">七种武器</a>
+      <a href="journal.html" aria-current="page">影像志</a>
       <a href="archive.html">归档</a>
       <a href="about.html">关于</a>
     </nav>
@@ -30,14 +31,16 @@
     <p class="journal-description">A collection of photography publications, visual stories, and personal projects from HEIMA PHOTO.</p>
   </section>
 
+<!-- JOURNAL-LATEST-ISSUE:START -->
   <section class="wrap journal-section journal-latest" aria-labelledby="latest-issue-title">
     <h2 id="latest-issue-title">Latest Issue</h2>
-    <a class="journal-feature" href="/article/133-journal-hemaphoto-2026.html" aria-label="View issue 001: HEIMA PHOTO 2026">
-      <img class="journal-cover" src="images/journal/issue-001/cover.webp" alt="HEIMA PHOTO 2026 年度摄影集封面" width="885" height="1200">
+    <a class="journal-feature" href="/article/133-journal-hemaphoto-2026.html" aria-label="View ISSUE 001 · 2026: HEIMA PHOTO 2026 年度回顾摄影集">
+      <img class="journal-cover" src="images/journal/issue-001/cover.webp" alt="HEIMA PHOTO 2026 年度回顾摄影集 封面" decoding="async" loading="eager" fetchpriority="high">
       <div class="journal-feature-copy">
         <p class="journal-meta">ISSUE 001 · 2026</p>
-        <h3>HEIMA PHOTO 2026</h3>
-        <p class="journal-summary">The first annual photography collection from HEIMA PHOTO, bringing together places, documentary moments, portraits, and experiments with film photography.</p>
+        <h3>HEIMA PHOTO 2026 年度回顾摄影集</h3>
+        <p class="journal-summary journal-summary-zh">《HEIMA PHOTO 2026 年度回顾摄影集》是 HEIMA PHOTO「影像志」栏目的第一期。它以年度回顾为线索，整理这一年在不同地点、人物与摄影实践中留下的影像，也记录拍摄之外的尝试与思考。</p>
+        <p class="journal-summary journal-summary-en" lang="en">HEIMA PHOTO 2026 is the first issue of the HEIMA PHOTO Journal. Bringing together photographs made across different places and encounters, this annual collection also documents the experiments and reflections that shaped the year.</p>
         <span class="journal-view-link">View Issue <span aria-hidden="true">→</span></span>
       </div>
     </a>
@@ -45,18 +48,13 @@
 
   <section class="wrap journal-section journal-inside" aria-labelledby="inside-issue-title">
     <h2 id="inside-issue-title">Inside This Issue</h2>
-    <div class="journal-previews">
-      <figure class="journal-preview journal-preview-main">
-        <img src="images/journal/issue-001/preview-01.webp" alt="东山抬猛将专题的纪实摄影跨页" width="2400" height="1629" loading="lazy" decoding="async">
-      </figure>
-      <figure class="journal-preview">
-        <img src="images/journal/issue-001/preview-02.webp" alt="芦苇与秋日环境人像专题跨页" width="1600" height="1086" loading="lazy" decoding="async">
-      </figure>
-      <figure class="journal-preview">
-        <img src="images/journal/issue-001/preview-03.webp" alt="老胶片章节开篇跨页" width="1600" height="1086" loading="lazy" decoding="async">
-      </figure>
+    <div class="journal-previews preview-grid">
+      <figure class="journal-preview"><img src="images/journal/issue-001/preview-01.webp" alt="HEIMA PHOTO 2026 年度回顾摄影集 预览图片 1" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+      <figure class="journal-preview"><img src="images/journal/issue-001/preview-02.webp" alt="HEIMA PHOTO 2026 年度回顾摄影集 预览图片 2" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+      <figure class="journal-preview"><img src="images/journal/issue-001/preview-03.webp" alt="HEIMA PHOTO 2026 年度回顾摄影集 预览图片 3" width="1600" height="1067" loading="lazy" decoding="async"></figure>
     </div>
   </section>
+<!-- JOURNAL-LATEST-ISSUE:END -->
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -67,5 +65,6 @@
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "700cc8d414ac47d0ad427d81051c40c3"}'></script>
 <!-- End Cloudflare Web Analytics -->
 <script src="js/lightbox.js" defer></script>
+<script src="js/image-loader.js" defer></script>
 </body>
 </html>

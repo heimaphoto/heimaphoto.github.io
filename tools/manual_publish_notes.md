@@ -75,7 +75,7 @@ thumbnail: ../images/journal/issue-001/cover.webp
 issue: ISSUE 001 · 2026
 ```
 
-需要排版为预览网格的图片放在 `:::preview` 与 `:::` 之间，每行使用一条图片 shortcode。发布器会生成桌面三栏、平板两栏、手机单栏布局，并使用现有的大图查看器：
+需要排版为预览网格的图片放在 `:::preview` 与 `:::` 之间，每组固定三张，每行使用一条图片 shortcode。发布器会生成桌面和平板三栏、手机两栏、窄屏单栏布局，并使用现有的大图查看器。Preview 图片请在导出时人工完成 3:2 裁切，统一输出为 1600 × 1067 px WebP；不要依赖 CSS 决定构图：
 
 ```markdown
 :::preview
